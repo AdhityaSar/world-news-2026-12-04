@@ -50,7 +50,7 @@ const html = `<!doctype html>
   html, body { width: 1024px; height: 1024px; overflow: hidden; background: #F6F1E6 }
   body { font-family: Arial, Helvetica, sans-serif; color: #101828; -webkit-font-smoothing: antialiased }
   .page { position: relative; width: 1024px; height: 1024px;
-          background: radial-gradient(120% 90% at 50% 30%, #FBF7EF 0%, #F5EFE2 55%, #EFE7D6 100%) }
+          background: linear-gradient(180deg, #FFFDF9 0%, #FBF7EE 100%) }
   .mast { position: absolute; left: 0; top: 0; width: 1024px; height: 188px; background: #0E1726 }
   .eyebrow { position: absolute; left: 16px; top: 17px; font-size: 9.6px; font-weight: 700; letter-spacing: 2.9px; color: #D9A441 }
   .date { position: absolute; left: 14px; top: 34px; font-family: Georgia, 'Times New Roman', serif; font-size: 50px;
@@ -68,7 +68,7 @@ const html = `<!doctype html>
   .lead { position: absolute; width: 322px; height: 252px; background: #FFFFFF; border-radius: 2px; box-shadow: 0 0 0 1px rgba(16,24,40,0.07), 0 1px 3px rgba(16,24,40,0.06) }
   .card { position: absolute; width: 192px; height: 170px; background: #FFFFFF; border-radius: 2px; box-shadow: 0 0 0 1px rgba(16,24,40,0.07), 0 1px 3px rgba(16,24,40,0.06) }
   .art { position: relative; overflow: hidden; background: #0E1726 }
-  .art svg { display: block; width: 100%; height: 100% }
+  .art svg { display: block; width: 100%; height: 100%; filter: brightness(1.42) saturate(1.02) }
   .lead .art { height: 118px; border-radius: 2px 2px 0 0 }
   .card .art { height: 70px; border-radius: 2px 2px 0 0 }
   .badge { position: absolute; right: 9px; top: 9px; width: 25px; height: 25px; border-radius: 13px; background: #C8342B;
@@ -90,8 +90,8 @@ const html = `<!doctype html>
   .pill { position: absolute; right: 0; top: -2px; font-size: 6.8px; font-weight: 700; letter-spacing: 0.6px; color: #FFFFFF;
           background: #2F6B4F; padding: 2.5px 6px; border-radius: 8px }
   .maplabel { position: absolute; left: 16px; top: 812px; font-size: 9px; font-weight: 700; letter-spacing: 1.7px; color: #B3261E }
-  .mapbox { position: absolute; left: 16px; top: 828px; width: 560px; height: 158px; border: 1px solid #B9AE96 }
-  .legend { position: absolute; left: 16px; top: 990px; width: 560px; font-size: 7.2px; color: #414B60; white-space: nowrap; overflow: hidden }
+  .mapbox { position: absolute; left: 16px; top: 828px; width: 470px; height: 158px; border: 1px solid #B9AE96 }
+  .legend { position: absolute; left: 16px; top: 990px; width: 470px; font-size: 7.2px; color: #414B60; white-space: nowrap; overflow: hidden }
   .legend b { color: #B3261E }
   .digest { position: absolute; left: 500px; top: 812px; width: 508px }
   .digestlabel { font-size: 9px; font-weight: 700; letter-spacing: 1.7px; color: #101828 }
@@ -127,7 +127,7 @@ const html = `<!doctype html>
 
   <div class="rule" style="top:806px"></div>
   <div class="maplabel">WHERE IT HAPPENED</div>
-  <div class="mapbox">${worldMap(PINS, 560, 158)}</div>
+  <div class="mapbox">${worldMap(PINS, 470, 158)}</div>
   <div class="datecheck"><b>${esc(EDITION.datecheck.split(" · ")[0])}</b> ${esc(EDITION.datecheck.split(" · ").slice(1).join(" · "))}</div>
 
   <div class="digest">
