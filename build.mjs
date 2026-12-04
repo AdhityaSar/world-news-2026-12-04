@@ -70,7 +70,7 @@ const html = `<!doctype html>
   .art { position: relative; overflow: hidden; background: #0E1726 }
   .art svg { display: block; width: 100%; height: 100% }
   .lead .art { height: 118px; border-radius: 2px 2px 0 0 }
-  .card .art { height: 74px; border-radius: 2px 2px 0 0 }
+  .card .art { height: 70px; border-radius: 2px 2px 0 0 }
   .badge { position: absolute; right: 9px; top: 9px; width: 25px; height: 25px; border-radius: 13px; background: #C8342B;
            border: 1.6px solid #FFFFFF; color: #FFFFFF; font-size: 11.5px; font-weight: 700; display: flex;
            align-items: center; justify-content: center }
@@ -80,10 +80,10 @@ const html = `<!doctype html>
   .card .kicker { margin: 7px 10px 0; font-size: 7.9px; letter-spacing: 0.7px }
   h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: #101828; letter-spacing: -0.1px }
   .lead h3 { margin: 4px 12px 0; font-size: 19.2px; line-height: 20.2px; height: 41px; overflow: hidden }
-  .card h3 { margin: 3px 10px 0; font-size: 14.2px; line-height: 14.6px; height: 30px; overflow: hidden }
+  .card h3 { margin: 3px 10px 0; font-size: 15px; line-height: 15.4px; height: 31px; overflow: hidden }
   .deck { color: #414B60 }
   .lead .deck { margin: 4px 12px 0; font-size: 9.6px; line-height: 11.3px; height: 23px; overflow: hidden; color: #2A3444 }
-  .card .deck { margin: 2px 10px 0; font-size: 9.2px; line-height: 10.2px; height: 31px; overflow: hidden; color: #2A3444 }
+  .card .deck { margin: 2px 10px 0; font-size: 9.6px; line-height: 10.8px; height: 32px; overflow: hidden; color: #2A3444 }
   .why { margin: 4px 12px 0; font-size: 8.5px; line-height: 10.6px; color: #26303F; height: 11px; overflow: hidden }
   .why b { color: #B3261E; letter-spacing: 0.8px; font-size: 7.4px }
   .src { position: relative; margin: 3px 12px 0; font-size: 7px; letter-spacing: 0.5px; color: #6B6558; height: 14px }
@@ -93,12 +93,12 @@ const html = `<!doctype html>
   .mapbox { position: absolute; left: 16px; top: 828px; width: 560px; height: 158px; border: 1px solid #B9AE96 }
   .legend { position: absolute; left: 16px; top: 990px; width: 560px; font-size: 7.2px; color: #414B60; white-space: nowrap; overflow: hidden }
   .legend b { color: #B3261E }
-  .digest { position: absolute; left: 588px; top: 812px; width: 420px }
+  .digest { position: absolute; left: 500px; top: 812px; width: 508px }
   .digestlabel { font-size: 9px; font-weight: 700; letter-spacing: 1.7px; color: #101828 }
-  .wcol { position: absolute; top: 14px; width: 194px }
-  .witem { height: 34px; overflow: hidden }
-  .witem i { display: block; font-style: normal; font-weight: 700; font-size: 7.4px; line-height: 9px; letter-spacing: 0.9px; color: #B3261E }
-  .wtext { font-size: 9.2px; line-height: 10.4px; color: #26303F; height: 21px; overflow: hidden }
+  .wcol { position: absolute; top: 14px; width: 246px }
+  .witem { height: 33px; overflow: hidden }
+  .witem i { display: block; font-style: normal; font-weight: 700; font-size: 7.8px; line-height: 10px; letter-spacing: 0.9px; color: #B3261E }
+  .wtext { font-size: 9.8px; line-height: 10.2px; color: #26303F; height: 21px; overflow: hidden }
   .csrc { display: flex; justify-content: space-between; align-items: center; margin: 2px 10px 0; font-size: 6.9px;
           letter-spacing: 0.5px; color: #6B6558; height: 11px; white-space: nowrap; overflow: hidden }
   .chip { font-size: 6.9px; font-weight: 700; letter-spacing: 0.6px; color: #FFFFFF; padding: 2px 5.5px; border-radius: 7px }
@@ -133,7 +133,7 @@ const html = `<!doctype html>
   <div class="digest">
     <div class="digestlabel">ALSO ON 4 DECEMBER · ${WIRE.length} MORE</div>
     ${[0, 1].map((c) => `
-      <div class="wcol" style="left:${c * 214}px">
+      <div class="wcol" style="left:${c * 258}px">
         ${WIRE.slice(c * 5, c * 5 + 5).map(([tag, text]) => `<div class="witem"><i>${esc(tag)}</i><div class="wtext">${esc(text)}</div></div>`).join("")}
       </div>`).join("")}
   </div>

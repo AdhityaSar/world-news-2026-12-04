@@ -25,9 +25,14 @@ window.addEventListener('load', () => {
   }
   const box = el => { const r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
   const cards = [...document.querySelectorAll('.lead,.side,.card')].map(el => ({ cls: el.className, box: box(el) }));
+  let maxBottom = 0, maxEl = '';
+  for (const el of document.querySelectorAll('body *')) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom > maxBottom) { maxBottom = r.bottom; maxEl = el.className || el.tagName; }
+  }
   const doc = document.createElement('pre');
   doc.id = 'probe';
-  doc.textContent = 'PROBE'+'BEGIN' + JSON.stringify({ overflows: out, cards, bodyH: document.body.scrollHeight, bodyW: document.body.scrollWidth }) + 'PROBE'+'END';
+  doc.textContent = 'PROBE'+'BEGIN' + JSON.stringify({ overflows: out, cards, bodyH: document.body.scrollHeight, bodyW: document.body.scrollWidth, maxBottom, maxEl }) + 'PROBE'+'END';
   document.body.appendChild(doc);
 });
 <\/script>`;
@@ -41,7 +46,7 @@ const dom = execFileSync(CHROME, [
 const m = dom.match(/PROBEBEGIN([\s\S]*?)PROBEEND/);
 if (!m) { console.log("no probe output"); process.exit(1); }
 const r = JSON.parse(m[1]);
-console.log("body", r.bodyW, "x", r.bodyH);
+console.log("body", r.bodyW, "x", r.bodyH, "maxBottom", r.maxBottom, r.maxEl);
 console.log("overflows:", r.overflows.length);
 for (const o of r.overflows) console.log(` ${o.cls} [${o.overX}x${o.overY}] ${o.txt}`);
 for (const c of r.cards) console.log(` ${c.cls} ${c.box.join(",")}`);
