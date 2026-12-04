@@ -15,6 +15,7 @@ const CHROME = [
 ].find((p) => existsSync(p));
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const CHIP = { CONFIRMED: "#2F6B4F", CLAIM: "#B45309", REPORTED: "#475467", OFFICIAL: "#1D4ED8", VERDICT: "#6D28D9", POLICE: "#1F2937", UNIONS: "#B3261E", "AID AGENCIES": "#0E7490" };
 const badge = (n) => `<div class="badge">${Number(n)}</div>`;
 
 // A lead: picture with its number, kicker, three-line headline, deck, why-it-matters, sources.
@@ -26,7 +27,7 @@ const leadCard = (s, x) => `
     <h3>${esc(s.head)}</h3>
     <p class="deck">${esc(s.deck)}</p>
     <p class="why"><b>WHY IT MATTERS</b> ${esc(s.why)}</p>
-    <div class="src">${esc(s.sources)}<span class="pill">REPORTED</span></div>
+    <div class="src">${esc(s.sources)}<span class="pill">${esc(s.status)}</span></div>
   </article>`;
 
 // A grid card: picture, kicker, headline, deck.
@@ -37,6 +38,7 @@ const gridCard = (s, x, y) => `
     <div class="kicker">${esc(s.kicker)}</div>
     <h3>${esc(s.head)}</h3>
     <p class="deck">${esc(s.deck)}</p>
+    <div class="csrc">${esc(s.src)}<span class="chip" style="background:${CHIP[s.status] ?? "#475467"}">${esc(s.status)}</span></div>
   </article>`;
 
 const html = `<!doctype html>
@@ -97,6 +99,11 @@ const html = `<!doctype html>
   .witem { height: 34px; overflow: hidden }
   .witem i { display: block; font-style: normal; font-weight: 700; font-size: 7.4px; line-height: 9px; letter-spacing: 0.9px; color: #B3261E }
   .wtext { font-size: 9.2px; line-height: 10.4px; color: #26303F; height: 21px; overflow: hidden }
+  .csrc { display: flex; justify-content: space-between; align-items: center; margin: 3px 10px 0; font-size: 6.9px;
+          letter-spacing: 0.5px; color: #6B6558; height: 11px; white-space: nowrap; overflow: hidden }
+  .chip { font-size: 6.9px; font-weight: 700; letter-spacing: 0.6px; color: #FFFFFF; padding: 2px 5.5px; border-radius: 7px }
+  .datecheck { position: absolute; left: 16px; top: 990px; width: 560px; font-size: 7.1px; line-height: 8.8px; color: #414B60 }
+  .datecheck b { color: #B3261E; letter-spacing: 0.8px }
   .foot { position: absolute; left: 16px; top: 1015px; width: 992px; font-size: 6.6px; color: #6B6558; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden }
 </style></head>
 <body><div class="page">
@@ -121,7 +128,7 @@ const html = `<!doctype html>
   <div class="rule" style="top:806px"></div>
   <div class="maplabel">WHERE IT HAPPENED</div>
   <div class="mapbox">${worldMap(PINS, 560, 158)}</div>
-  <div class="legend">${PINS.map(([n, , , name]) => `<b>${n}</b> ${esc(name)}`).join("&nbsp; ")}</div>
+  <div class="datecheck"><b>${esc(EDITION.datecheck.split(" · ")[0])}</b> ${esc(EDITION.datecheck.split(" · ").slice(1).join(" · "))}</div>
 
   <div class="digest">
     <div class="digestlabel">ALSO ON 4 DECEMBER · ${WIRE.length} MORE</div>
