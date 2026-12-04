@@ -125,13 +125,7 @@ export const WIRE = [
   ["WASHINGTON", "Jobless claims fall to 181,000, lowest since 1969"],
   ["CHINA", "DeepSeek may keep its strongest models closed-source"],
   ["NORWAY", "Ruling party ousts the Nobel peace committee's chair"],
-  ["BRAZIL", "Crime groups tighten their grip on the Amazon, report says"],
-  ["HAITI", "Troops breach a gang port with boats and helicopters"],
-  ["MEXICO", "Baja California floods force hundreds to evacuate"],
-  ["SUDAN", "UN chief condemns a drone strike on an aid site"],
-  ["JAPAN", "Prosecutors seek the death penalty for a deadly arson"],
-  ["NIGERIA", "Dangote set for a $1.24bn payout after refinery IPO"],
-  ["GUATEMALA", "Two royal Maya tombs found with more than 100 remains"],
+  ["BRAZIL", "Report: crime groups tighten their grip on the Amazon"],
 ];
 
 export const NUMBERS = [
