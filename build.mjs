@@ -53,7 +53,7 @@ const html = `<!doctype html>
           background: linear-gradient(180deg, #FFFDF9 0%, #FBF7EE 100%) }
   .mast { position: absolute; left: 0; top: 0; width: 1024px; height: 188px; background: #0E1726 }
   .eyebrow { position: absolute; left: 16px; top: 17px; font-size: 9.6px; font-weight: 700; letter-spacing: 2.9px; color: #D9A441 }
-  .date { position: absolute; left: 14px; top: 34px; font-family: Georgia, 'Times New Roman', serif; font-size: 50px;
+  .date { position: absolute; left: 14px; top: 32px; font-family: Georgia, 'Times New Roman', serif; font-size: 52px;
           line-height: 1; font-weight: 700; letter-spacing: -0.8px; color: #FFFFFF }
   .ticker { position: absolute; left: 16px; top: 100px; width: 760px; font-size: 10.2px; color: #B9C4D6; white-space: nowrap; overflow: hidden }
   .strap { position: absolute; right: 16px; top: 17px; text-align: right; font-size: 8.2px; line-height: 1.7;
@@ -69,7 +69,7 @@ const html = `<!doctype html>
   .card { position: absolute; width: 192px; height: 170px; background: #FFFFFF; border-radius: 2px; box-shadow: 0 0 0 1px rgba(16,24,40,0.07), 0 1px 3px rgba(16,24,40,0.06) }
   .art { position: relative; overflow: hidden; background: #0E1726 }
   .art svg { display: block; width: 100%; height: 100%; filter: brightness(1.42) saturate(1.02) }
-  .lead .art { height: 118px; border-radius: 2px 2px 0 0 }
+  .lead .art { height: 120px; border-radius: 2px 2px 0 0 }
   .card .art { height: 70px; border-radius: 2px 2px 0 0 }
   .badge { position: absolute; right: 9px; top: 9px; width: 25px; height: 25px; border-radius: 13px; background: #C8342B;
            border: 1.6px solid #FFFFFF; color: #FFFFFF; font-size: 11.5px; font-weight: 700; display: flex;
@@ -79,7 +79,7 @@ const html = `<!doctype html>
   .lead .kicker { margin: 10px 12px 0; font-size: 9px }
   .card .kicker { margin: 7px 10px 0; font-size: 7.9px; letter-spacing: 0.7px }
   h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: #101828; letter-spacing: -0.1px }
-  .lead h3 { margin: 4px 12px 0; font-size: 19.2px; line-height: 20.2px; height: 41px; overflow: hidden }
+  .lead h3 { margin: 4px 12px 0; font-size: 19.6px; line-height: 20.4px; height: 41px; overflow: hidden }
   .card h3 { margin: 3px 10px 0; font-size: 15px; line-height: 15.4px; height: 31px; overflow: hidden }
   .deck { color: #414B60 }
   .lead .deck { margin: 4px 12px 0; font-size: 9.6px; line-height: 11.3px; height: 23px; overflow: hidden; color: #2A3444 }
@@ -104,7 +104,7 @@ const html = `<!doctype html>
   .chip { font-size: 6.9px; font-weight: 700; letter-spacing: 0.6px; color: #FFFFFF; padding: 2px 5.5px; border-radius: 7px }
   .datecheck { position: absolute; left: 16px; top: 990px; width: 560px; font-size: 7.1px; line-height: 8.8px; color: #414B60 }
   .datecheck b { color: #B3261E; letter-spacing: 0.8px }
-  .foot { position: absolute; left: 16px; top: 1015px; width: 992px; font-size: 6.6px; color: #6B6558; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden }
+  .foot { position: absolute; left: 16px; top: 1014px; width: 992px; font-size: 7px; color: #6B6558; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden }
 </style></head>
 <body><div class="page">
   <header class="mast">
