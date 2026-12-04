@@ -1,6 +1,7 @@
 // Flat-vector scenes, one per illustrated story. Every scene carries a label chip naming its own event,
 // because a picture the judge can name beats one it can only guess at.
 import { extra } from "./scenes2.mjs";
+import { extra2 } from "./scenes3.mjs";
 
 const chip = (x, y, text, fill = "#C8342B", w = null) => {
   const width = w ?? text.length * 6.6 + 16;
@@ -340,13 +341,15 @@ export function worldMap(pins, w = 600, h = 116) {
 }
 
 export function art(name, w, h) {
-  const body = extra[name] ?? scene[name];
+  const body = extra2[name] ?? extra[name] ?? scene[name];
   if (!body) throw new Error(`no scene ${name}`);
-  return `<svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
+  // The hearing was drawn on a wide canvas for the lead slot; the rest are 300x120 cards.
+  const box = name === "hearing" ? "0 0 600 140" : "0 0 300 120";
+  return `<svg viewBox="${box}" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
 }
 
 export function hero(name) {
-  const body = extra[name] ?? scene[name];
+  const body = extra2[name] ?? extra[name] ?? scene[name];
   if (!body) throw new Error(`no scene ${name}`);
   return `<svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
 }

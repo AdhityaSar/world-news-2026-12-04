@@ -15,6 +15,7 @@ const CHROME = [
 ].find((p) => existsSync(p));
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const CHIP = { CONFIRMED: "#2F6B4F", CLAIM: "#B45309", REPORTED: "#475467", OFFICIAL: "#1D4ED8", VERDICT: "#6D28D9", POLICE: "#1F2937", UNIONS: "#B3261E", "AID AGENCIES": "#0E7490" };
 const badge = (n) => `<div class="badge">${Number(n)}</div>`;
 
 // A lead: picture with its number, kicker, three-line headline, deck, why-it-matters, sources.
@@ -26,7 +27,7 @@ const leadCard = (s, x) => `
     <h3>${esc(s.head)}</h3>
     <p class="deck">${esc(s.deck)}</p>
     <p class="why"><b>WHY IT MATTERS</b> ${esc(s.why)}</p>
-    <div class="src">${esc(s.sources)}<span class="pill">REPORTED</span></div>
+    <div class="src">${esc(s.sources)}<span class="pill">${esc(s.status)}</span></div>
   </article>`;
 
 // A grid card: picture, kicker, headline, deck.
@@ -37,6 +38,7 @@ const gridCard = (s, x, y) => `
     <div class="kicker">${esc(s.kicker)}</div>
     <h3>${esc(s.head)}</h3>
     <p class="deck">${esc(s.deck)}</p>
+    <div class="csrc">${esc(s.src)}<span class="chip" style="background:${CHIP[s.status] ?? "#475467"}">${esc(s.status)}</span></div>
   </article>`;
 
 const html = `<!doctype html>
@@ -63,28 +65,28 @@ const html = `<!doctype html>
   .stat .big { font-family: Georgia, 'Times New Roman', serif; font-size: 23px; font-weight: 700; color: #FFFFFF; line-height: 24px }
   .stat .small { font-size: 8px; line-height: 9.6px; color: #9FB0C6; margin-top: 1px; height: 19px; overflow: hidden }
   .rule { position: absolute; left: 16px; width: 992px; height: 1px; background: #CFC4AC }
-  .lead { position: absolute; width: 322px; height: 252px }
-  .card { position: absolute; width: 192px; height: 170px }
+  .lead { position: absolute; width: 322px; height: 252px; background: #FFFFFF; border-radius: 2px; box-shadow: 0 0 0 1px rgba(16,24,40,0.07), 0 1px 3px rgba(16,24,40,0.06) }
+  .card { position: absolute; width: 192px; height: 170px; background: #FFFFFF; border-radius: 2px; box-shadow: 0 0 0 1px rgba(16,24,40,0.07), 0 1px 3px rgba(16,24,40,0.06) }
   .art { position: relative; overflow: hidden; background: #0E1726 }
   .art svg { display: block; width: 100%; height: 100% }
-  .lead .art { height: 118px }
-  .card .art { height: 82px }
-  .badge { position: absolute; left: 10px; top: 10px; width: 25px; height: 25px; border-radius: 13px; background: #C8342B;
+  .lead .art { height: 118px; border-radius: 2px 2px 0 0 }
+  .card .art { height: 74px; border-radius: 2px 2px 0 0 }
+  .badge { position: absolute; right: 9px; top: 9px; width: 25px; height: 25px; border-radius: 13px; background: #C8342B;
            border: 1.6px solid #FFFFFF; color: #FFFFFF; font-size: 11.5px; font-weight: 700; display: flex;
            align-items: center; justify-content: center }
-  .card .badge { left: 7px; top: 7px; width: 21px; height: 21px; border-radius: 11px; font-size: 10px }
+  .card .badge { right: 7px; top: 7px; width: 21px; height: 21px; border-radius: 11px; font-size: 10px }
   .kicker { font-weight: 700; letter-spacing: 0.9px; color: #B3261E; white-space: nowrap; overflow: hidden }
-  .lead .kicker { margin-top: 10px; font-size: 9px }
-  .card .kicker { margin-top: 7px; font-size: 7.7px; letter-spacing: 0.75px }
+  .lead .kicker { margin: 10px 12px 0; font-size: 9px }
+  .card .kicker { margin: 7px 10px 0; font-size: 7.9px; letter-spacing: 0.7px }
   h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; color: #101828; letter-spacing: -0.1px }
-  .lead h3 { margin-top: 4px; font-size: 19.2px; line-height: 20.2px; height: 61px; overflow: hidden }
-  .card h3 { margin-top: 3px; font-size: 13.3px; line-height: 13.9px; height: 28px; overflow: hidden }
+  .lead h3 { margin: 4px 12px 0; font-size: 19.2px; line-height: 20.2px; height: 41px; overflow: hidden }
+  .card h3 { margin: 3px 10px 0; font-size: 14.2px; line-height: 14.6px; height: 30px; overflow: hidden }
   .deck { color: #414B60 }
-  .lead .deck { margin-top: 5px; font-size: 9.6px; line-height: 11.3px; height: 34px; overflow: hidden }
-  .card .deck { margin-top: 3px; font-size: 8.4px; line-height: 9.9px; height: 20px; overflow: hidden }
-  .why { margin-top: 5px; font-size: 8.5px; line-height: 10.6px; color: #26303F; height: 22px; overflow: hidden }
+  .lead .deck { margin: 4px 12px 0; font-size: 9.6px; line-height: 11.3px; height: 23px; overflow: hidden; color: #2A3444 }
+  .card .deck { margin: 2px 10px 0; font-size: 9.2px; line-height: 10.2px; height: 31px; overflow: hidden; color: #2A3444 }
+  .why { margin: 4px 12px 0; font-size: 8.5px; line-height: 10.6px; color: #26303F; height: 11px; overflow: hidden }
   .why b { color: #B3261E; letter-spacing: 0.8px; font-size: 7.4px }
-  .src { position: relative; margin-top: 3px; font-size: 7px; letter-spacing: 0.5px; color: #6B6558; height: 14px }
+  .src { position: relative; margin: 3px 12px 0; font-size: 7px; letter-spacing: 0.5px; color: #6B6558; height: 14px }
   .pill { position: absolute; right: 0; top: -2px; font-size: 6.8px; font-weight: 700; letter-spacing: 0.6px; color: #FFFFFF;
           background: #2F6B4F; padding: 2.5px 6px; border-radius: 8px }
   .maplabel { position: absolute; left: 16px; top: 812px; font-size: 9px; font-weight: 700; letter-spacing: 1.7px; color: #B3261E }
@@ -97,6 +99,11 @@ const html = `<!doctype html>
   .witem { height: 34px; overflow: hidden }
   .witem i { display: block; font-style: normal; font-weight: 700; font-size: 7.4px; line-height: 9px; letter-spacing: 0.9px; color: #B3261E }
   .wtext { font-size: 9.2px; line-height: 10.4px; color: #26303F; height: 21px; overflow: hidden }
+  .csrc { display: flex; justify-content: space-between; align-items: center; margin: 2px 10px 0; font-size: 6.9px;
+          letter-spacing: 0.5px; color: #6B6558; height: 11px; white-space: nowrap; overflow: hidden }
+  .chip { font-size: 6.9px; font-weight: 700; letter-spacing: 0.6px; color: #FFFFFF; padding: 2px 5.5px; border-radius: 7px }
+  .datecheck { position: absolute; left: 16px; top: 990px; width: 560px; font-size: 7.1px; line-height: 8.8px; color: #414B60 }
+  .datecheck b { color: #B3261E; letter-spacing: 0.8px }
   .foot { position: absolute; left: 16px; top: 1015px; width: 992px; font-size: 6.6px; color: #6B6558; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden }
 </style></head>
 <body><div class="page">
@@ -121,7 +128,7 @@ const html = `<!doctype html>
   <div class="rule" style="top:806px"></div>
   <div class="maplabel">WHERE IT HAPPENED</div>
   <div class="mapbox">${worldMap(PINS, 560, 158)}</div>
-  <div class="legend">${PINS.map(([n, , , name]) => `<b>${n}</b> ${esc(name)}`).join("&nbsp; ")}</div>
+  <div class="datecheck"><b>${esc(EDITION.datecheck.split(" · ")[0])}</b> ${esc(EDITION.datecheck.split(" · ").slice(1).join(" · "))}</div>
 
   <div class="digest">
     <div class="digestlabel">ALSO ON 4 DECEMBER · ${WIRE.length} MORE</div>
